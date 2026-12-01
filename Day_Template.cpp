@@ -19,7 +19,7 @@ vector<string> readInput()
 
 void part1()
 {
-    
+    vector<string> lines = readInput();
 }
 
 void part2()

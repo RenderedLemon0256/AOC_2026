@@ -2,6 +2,7 @@
 #include <cctype>
 #include <string>
 #include <iostream>
+#include <regex>
 using namespace std;
 
 vector<float> stripNumsFloat(string inputString)
@@ -58,6 +59,17 @@ vector<int> stripNumsInt(string inputString)
         }
     }
     return strippedNums;
+}
+
+vector<int> stripDigits(string line)
+{
+    vector<int> digits;
+    for(char chara : line)
+    {
+        int num = chara - '0';
+        if(num >= 0 && num <= 9)digits.push_back(num);
+    }
+    return digits;
 }
 
 vector<long long> stripNumsLong(string inputString)
@@ -128,6 +140,41 @@ vector<string> stripWords(string inputString)
         }
     }
     return strippedWords;
+}
+
+vector<vector<string>> stripParagraphs(vector<string> lines)
+{
+    vector<vector<string>> strippedParas;
+    vector<string> nextParagraph;
+    bool onParagraph = false;
+
+    for(int i = 0; i < lines.size();i++)
+    {
+        string currentLine = lines[i];
+        if(currentLine != "")
+        {
+            nextParagraph.push_back(currentLine);
+            onParagraph = true;
+            if(i < lines.size() - 1)
+            {
+                continue;
+            }
+        }
+        if(onParagraph) //end of lines
+        {
+            strippedParas.push_back(nextParagraph);
+            nextParagraph = {};
+            onParagraph = false;
+        }
+    }
+    return strippedParas;
+}
+
+string getFirstMatch(string&  str, regex&   expression)
+{
+    smatch match;
+    if(regex_search(str, match, expression))string(match.str(0));
+    return "";
 }
 
 
