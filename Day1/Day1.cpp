@@ -27,7 +27,7 @@ void part1()
     assert(lines.size() > 0);
     for(string line : lines)
     {
-        int num = stripNumsInt(line)[0];
+        int num = atoi(line.c_str());
         if(frequencyMap.find(num) == frequencyMap.end())frequencyMap[num] = 1;
         else frequencyMap[num] = frequencyMap[num] +1;
     }
@@ -63,7 +63,7 @@ void part2()
     assert(lines.size() > 0);
     for(string line : lines)
     {
-        int num = stripNumsInt(line)[0];
+        int num = atoi(line.c_str());
         if(frequencyMap.find(num) == frequencyMap.end())frequencyMap[num] = 1;
         else frequencyMap[num] = frequencyMap[num] +1;
     }
