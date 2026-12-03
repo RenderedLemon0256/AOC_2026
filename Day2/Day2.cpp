@@ -17,6 +17,8 @@ vector<string> readInput()
     return lines;
 }
 
+vector<char> waypoints = {'r','o','y','g','b','v'};
+
 int getDistance(char character, int index)
 {
     int charIndex = 0;
@@ -42,7 +44,6 @@ void part1()
     cout << total << endl;
 }
 
-vector<char> waypoints = {'r','o','y','g','b','v'};
 
 void part2()
 {
