@@ -5,75 +5,64 @@
 #include "../Helpful_Commands.cpp"
 using namespace std;
 
-vector<string> readInput()
+void solve()
 {
     string fileLine;
     fstream file("Input.txt");
-    vector<string> lines;
+    const int width = 141;
+    bool treeMap[width][width];
+    int y = 0;
     while(getline(file,fileLine))
     {
-        lines.push_back(fileLine);
+        for(int x = 0 ; x < width;x++) treeMap[y][x] = (fileLine[x] == '#') ? true:false;
+        y++;
     }
-    return lines;
-}
-
-void part1()
-{
-    vector<string> lines = readInput();
-    int total = 0;
-    for(int i=0;i < lines.size();i++)
+    int total1 = 0;
+    int total2 = 0;
+    for(int i=0;i < width;i++)
     {
-    for(int j=0; j < lines[0].size();j++)
+    for(int j=0; j < width;j++)
     {
-        if(lines[i][j] != '#')continue;
-        for(int x=j+1,y=i+1; y < lines.size() && x < lines[i].size();x++, y++)
+        if(!treeMap[i][j])continue;
+        for(int y = i; y < width;y++)
         {
-            if(lines[y][x] != '#')continue;
-            if(lines[i][x] != '#')continue;
-            if(lines[y][j] != '#')continue;
-            total++;
+            int maxX = width;
+            bool skip = false;
+            bool decrementMaxX = false;
+            for(int x=j+1;x < maxX;x++)
+            {
+                if(!treeMap[y][x])continue;
+                int xDiff = x-j;
+                int yDiff = y-i;
+                int newX = x - yDiff;
+                int newY = y + xDiff;
+                //can't be under 0 in this phase
+                if(newY >= width){
+                    decrementMaxX = true;
+                    break;} //the next loops of x are guaranteed to be out of range
+                if(!treeMap[newY][newX])continue;
+                newX -= xDiff;
+                newY -= yDiff;
+                if(newX < 0){ //when this is under x, all further coordinates will also be
+                    skip = true;
+                    break;
+                }
+                if(!treeMap[newY][newX])continue;
+                total2++;
+                if(y==i)total1++;
+            }
+            if(decrementMaxX)maxX--;
+            if(skip)break;
         }
     }
     }
-    cout << total<< endl;
-}
-
-void part2()
-{
-    vector<string> lines = readInput();
-    int total = 0;
-    for(int i=0;i < lines.size();i++)
-    {
-    for(int j=0; j < lines[0].size();j++)
-    {
-        if(lines[i][j] != '#')continue;
-        for(int y = i; y < lines.size();y++)
-        {
-        for(int x=j+1;x < lines[0].size();x++)
-        {
-            if(lines[y][x] != '#')continue;
-            int xDiff = x-j;
-            int yDiff = y-i;
-            int newX = x - yDiff;
-            int newY = y + xDiff;
-            if(newX < 0 || newX >= lines[0].size() || newY < 0 || newY >= lines.size())continue;
-            if(lines[newY][newX] != '#')continue;
-            newX -= xDiff;
-            newY -= yDiff;
-            if(newX < 0 || newX >= lines[0].size() || newY < 0 || newY >= lines.size())continue;
-            if(lines[newY][newX] != '#')continue;
-            total++;
-        }
-        }
-    }
-    }
-    cout << total<< endl;
+    cout << total1<< endl;
+    cout << total2<< endl;
 }
 
 int main()
 {
-    part1();
-    part2();
+    solve();
     return 0;
 }
 
