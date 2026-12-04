@@ -2,7 +2,6 @@
 #include <iostream>
 #include <fstream>
 #include <string>
-#include "../Helpful_Commands.cpp"
 using namespace std;
 
 void solve()
@@ -21,40 +20,25 @@ void solve()
     int total2 = 0;
     for(int i=0;i < width;i++)
     {
-    for(int j=0; j < width;j++)
-    {
-        if(!treeMap[i][j])continue;
-        for(int y = i; y < width;y++)
+        for(int j=0; j < width;j++)
         {
-            int maxX = width;
-            bool skip = false;
-            bool decrementMaxX = false;
-            for(int x=j+1;x < maxX;x++)
+            if(!treeMap[i][j])continue;
+            for(int y = i; y < width && y <= i+j;y++) //y <= i+j is when the bottom left corner will not have a negative x
             {
-                if(!treeMap[y][x])continue;
-                int xDiff = x-j;
-                int yDiff = y-i;
-                int newX = x - yDiff;
-                int newY = y + xDiff;
-                //can't be under 0 in this phase
-                if(newY >= width){
-                    decrementMaxX = true;
-                    break;} //the next loops of x are guaranteed to be out of range
-                if(!treeMap[newY][newX])continue;
-                newX -= xDiff;
-                newY -= yDiff;
-                if(newX < 0){ //when this is under x, all further coordinates will also be
-                    skip = true;
-                    break;
+                for(int x=j+1;x < width && x+y < width+j;x++) //x+y < width+j is when the bottom right corner will be out of bounds
+                {
+                    if(!treeMap[y][x])continue;
+                    int xDiff = x-j;
+                    int yDiff = y-i;
+                    int newX = x - yDiff;
+                    int newY = y + xDiff;
+                    if(!treeMap[newY][newX])continue;
+                    if(!treeMap[newY-yDiff][newX-xDiff])continue;
+                    total2++;
+                    if(y==i)total1++;
                 }
-                if(!treeMap[newY][newX])continue;
-                total2++;
-                if(y==i)total1++;
             }
-            if(decrementMaxX)maxX--;
-            if(skip)break;
         }
-    }
     }
     cout << total1<< endl;
     cout << total2<< endl;
