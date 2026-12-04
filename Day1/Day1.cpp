@@ -20,9 +20,8 @@ vector<string> readInput()
     return lines;
 }
 
-void part1()
+void part1(const vector<string> lines)
 {
-    vector<string> lines = readInput();
     unordered_map<int,int> frequencyMap;
     assert(lines.size() > 0);
     for(string line : lines)
@@ -56,9 +55,9 @@ void part1()
     cout << total << endl;
 }
 
-void part2()
+void part2(const vector<string> lines)
 {
-    vector<string> lines = readInput();
+    
     unordered_map<int,int> frequencyMap;
     assert(lines.size() > 0);
     for(string line : lines)
@@ -95,8 +94,9 @@ void part2()
 
 int main()
 {
-    part1();
-    part2();
+    vector<string> lines = readInput();
+    part1(lines);
+    part2(lines);
     return 0;
 }
 
