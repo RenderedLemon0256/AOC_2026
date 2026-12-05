@@ -46,7 +46,7 @@ void part1(const string line)
 
 void part2(const string line)
 {
-    cout << line.size()* 6 -5 << endl;
+    cout << line.size()* 6 -5;
 }
 
 int main()

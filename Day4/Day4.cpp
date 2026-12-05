@@ -5,19 +5,14 @@
 #include "../Helpful_Commands.cpp"
 using namespace std;
 
-vector<string> readInput()
-{
-    string fileLine;
-    fstream file("input.txt");
-    vector<string> lines;
-    while(getline(file,fileLine))
-    {
-        lines.push_back(fileLine);
-    }
-    return lines;
-}
+const int width = 4041;
+constexpr unsigned char fullInput[] = {
+    #embed "Input.txt"
+    , '\0'
+};
+int strings[width][2];
 
-int getLowestMultiple(const string line)
+int part2(const string line)
 {
     for(int i = 1; i <= line.size();i++) //mutliple
     {
@@ -42,35 +37,68 @@ int getLowestMultiple(const string line)
     return -1;
 }
 
-void part1(const vector<string> lines)
+int getLowestMultiple(int index)
 {
-    int total = 0;
-    for(string line : lines)
+    int length = strings[index][1] - strings[index][0]+1;
+    int startIndex = strings[index][0];
+    for(int i = 1; i <= length;i++) //substring size that we are checking
     {
-        int subStringSize = getLowestMultiple(line);
+        bool skip = false;
+        //need to copy the string
+        string copyLine;
+        for(int l = 0;l <= length;l++)
+        {
+            copyLine+=fullInput[startIndex+l];
+        }
+        for(int j = 0; j < i;j++)//offset of substring
+        { 
+            
+            for(int k = j+i; k < length;k+=i)//multiples of substring size
+            {
+                if(copyLine[j] != fullInput[startIndex+k] && fullInput[startIndex+k] != '?' && copyLine[j] != '?'){
+                    skip = true;
+                    break;
+                }
+                if(copyLine[j] !=fullInput[startIndex+k] && copyLine[j] == '?')copyLine[j] = fullInput[startIndex+k];
+            }
+            if(skip)break;
+        }
+        if(skip)continue;
+        return i;
+    }
+    return -1;
+}
+
+void solve()
+{
+    string barcode;
+    int index = 0;
+    for(int i = 0; i < width;i++)
+    {
+        strings[i][0] = index;
+        while(true){
+            barcode+=fullInput[index];
+            index++;
+            if(fullInput[index] == '\r' || fullInput[index] == '\0') break;
+        }
+        strings[i][1] = index-1;
+        index+=2;
+    }
+
+    int total = 0;
+    for(int i = 0; i < width;i++)
+    {
+        int subStringSize = getLowestMultiple(i);
         total += subStringSize;
     }
     cout << total << endl;
-}
 
-void part2(const vector<string> lines)
-{
-    string barcode;
-    for(const string line : lines)
-    {
-        for(const char ca : line)
-        {
-            barcode+=ca;
-        }
-    }
-    int subStringSize = getLowestMultiple(barcode);
+    int subStringSize = part2(barcode);
     cout << subStringSize << endl;
 }
 
 int main()
 {
-    vector<string> lines = readInput();
-    part1(lines);
-    part2(lines);
+    solve();
     return 0;
 }

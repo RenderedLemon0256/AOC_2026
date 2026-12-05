@@ -1,0 +1,17 @@
+﻿  Day4.cpp
+C:\Users\emily\Downloads\Applications\cpp_projects\Advent_Of_Code\AOC_2026\Helpful_Commands.cpp(14,22): warning C4018: '<': signed/unsigned mismatch
+C:\Users\emily\Downloads\Applications\cpp_projects\Advent_Of_Code\AOC_2026\Helpful_Commands.cpp(21,18): warning C4018: '<': signed/unsigned mismatch
+C:\Users\emily\Downloads\Applications\cpp_projects\Advent_Of_Code\AOC_2026\Helpful_Commands.cpp(42,22): warning C4018: '<': signed/unsigned mismatch
+C:\Users\emily\Downloads\Applications\cpp_projects\Advent_Of_Code\AOC_2026\Helpful_Commands.cpp(49,18): warning C4018: '<': signed/unsigned mismatch
+C:\Users\emily\Downloads\Applications\cpp_projects\Advent_Of_Code\AOC_2026\Helpful_Commands.cpp(81,22): warning C4018: '<': signed/unsigned mismatch
+C:\Users\emily\Downloads\Applications\cpp_projects\Advent_Of_Code\AOC_2026\Helpful_Commands.cpp(88,18): warning C4018: '<': signed/unsigned mismatch
+C:\Users\emily\Downloads\Applications\cpp_projects\Advent_Of_Code\AOC_2026\Helpful_Commands.cpp(106,22): warning C4018: '<': signed/unsigned mismatch
+C:\Users\emily\Downloads\Applications\cpp_projects\Advent_Of_Code\AOC_2026\Helpful_Commands.cpp(123,22): warning C4018: '<': signed/unsigned mismatch
+C:\Users\emily\Downloads\Applications\cpp_projects\Advent_Of_Code\AOC_2026\Helpful_Commands.cpp(130,18): warning C4018: '<': signed/unsigned mismatch
+C:\Users\emily\Downloads\Applications\cpp_projects\Advent_Of_Code\AOC_2026\Helpful_Commands.cpp(151,22): warning C4018: '<': signed/unsigned mismatch
+C:\Users\emily\Downloads\Applications\cpp_projects\Advent_Of_Code\AOC_2026\Helpful_Commands.cpp(158,18): warning C4018: '<': signed/unsigned mismatch
+C:\Users\emily\Downloads\Applications\cpp_projects\Advent_Of_Code\AOC_2026\Helpful_Commands.cpp(176,57): warning C4834: discarding return value of function with 'nodiscard' attribute
+C:\Users\emily\Downloads\Applications\cpp_projects\Advent_Of_Code\AOC_2026\Day4\Day4.cpp(22,22): warning C4018: '<=': signed/unsigned mismatch
+C:\Users\emily\Downloads\Applications\cpp_projects\Advent_Of_Code\AOC_2026\Day4\Day4.cpp(29,32): warning C4018: '<': signed/unsigned mismatch
+LINK : warning LNK4075: ignoring '/INCREMENTAL' due to '/PROFILE' specification
+  Day4.vcxproj -> C:\Users\emily\Downloads\Applications\cpp_projects\Advent_Of_Code\AOC_2026\Day4\Release\Day4.exe
