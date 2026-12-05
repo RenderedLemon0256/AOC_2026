@@ -24,7 +24,7 @@ void part1()
 
 void part2()
 {
-
+    vector<string> lines = readInput();
 }
 
 int main()
